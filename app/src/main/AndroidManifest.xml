@@ -130,6 +130,12 @@
                 <data android:host="muse.abhiyank.in" />
                 <data android:pathPrefix="/colab" />
                 <data android:pathPrefix="/listen" />
+                <data android:pathPrefix="/watch" />
+                <data android:pathPrefix="/playlist" />
+                <data android:pathPrefix="/channel" />
+                <data android:pathPrefix="/c" />
+                <data android:pathPrefix="/browse" />
+                <data android:pathPrefix="/search" />
             </intent-filter>
 
             <!-- Listen Together invite link (legacy / alternative HTTPS App Link) -->

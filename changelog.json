@@ -16,6 +16,7 @@
       "title": "Muse Sync, Listen Together & Fixes",
       "items": [
         "Preserved Muse Google login, bidirectional Firestore cloud sync, and native YouTube Music resolution",
+        "Updated song, playlist, album, artist, and lyrics share links to use muse.abhiyank.in with App Link support",
         "Preserved Listen Together muse.abhiyank.in/colab deep links, host buffer deadlock fix, and queue ping-pong elimination",
         "Fixed ListenTogetherClient cold-start initialization race for network connectivity observation",
         "Upstream playback, queue duration accuracy, HTML entity decoding (&amp;), Spotify auth, and Android Auto artwork fixes"

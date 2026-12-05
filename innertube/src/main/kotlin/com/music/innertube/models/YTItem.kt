@@ -51,7 +51,7 @@ data class SongItem(
     get() = musicVideoType == MUSIC_VIDEO_TYPE_PODCAST_EPISODE
 
   override val shareLink: String
-    get() = "https://share.echomusic.fun/watch?v=$id"
+    get() = "https://muse.abhiyank.in/watch?v=$id"
 }
 
 data class AlbumItem(
@@ -66,7 +66,7 @@ data class AlbumItem(
   val description: String? = null,
 ) : YTItem() {
   override val shareLink: String
-    get() = "https://share.echomusic.fun/playlist?list=$playlistId"
+    get() = "https://muse.abhiyank.in/playlist?list=$playlistId"
 }
 
 data class PlaylistItem(
@@ -86,7 +86,7 @@ data class PlaylistItem(
     get() = false
 
   override val shareLink: String
-    get() = "https://share.echomusic.fun/playlist?list=$id"
+    get() = "https://muse.abhiyank.in/playlist?list=$id"
 }
 
 data class ArtistItem(
@@ -102,7 +102,7 @@ data class ArtistItem(
     get() = false
 
   override val shareLink: String
-    get() = "https://share.echomusic.fun/channel/$id"
+    get() = "https://muse.abhiyank.in/channel/$id"
 }
 
 fun <T : YTItem> List<T>.filterExplicit(enabled: Boolean = true) =
