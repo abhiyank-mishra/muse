@@ -212,16 +212,6 @@ class ListenTogetherClient @Inject constructor(private val context: Context) {
   private val _rtt = MutableStateFlow(0L)
   val rtt: StateFlow<Long> = _rtt.asStateFlow()
 
-  init {
-    setInstance(this)
-    ensureNotificationChannel()
-
-    CoroutineScope(Dispatchers.IO + SupervisorJob()).launch {
-      loadPersistedSession()
-      observeNetworkChanges()
-    }
-  }
-
   private fun observeNetworkChanges() {
     scope.launch {
       try {
@@ -394,6 +384,16 @@ class ListenTogetherClient @Inject constructor(private val context: Context) {
       .writeTimeout(30, TimeUnit.SECONDS)
       .pingInterval(30, TimeUnit.SECONDS)
       .build()
+
+  init {
+    setInstance(this)
+    ensureNotificationChannel()
+
+    CoroutineScope(Dispatchers.IO + SupervisorJob()).launch {
+      loadPersistedSession()
+      observeNetworkChanges()
+    }
+  }
 
   private fun getServerUrl(): String {
     return context.dataStore.get(ListenTogetherServerUrlKey, DEFAULT_SERVER_URL)
