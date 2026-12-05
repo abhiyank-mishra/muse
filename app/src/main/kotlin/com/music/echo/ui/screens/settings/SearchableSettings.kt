@@ -40,12 +40,6 @@ fun getAllSearchableSettings(): List<SearchableSetting> {
       "settings/account",
     ),
     SearchableSetting(
-      stringResource(R.string.advanced_login),
-      stringResource(R.string.advanced_login_desc),
-      "Account",
-      "settings/account",
-    ),
-    SearchableSetting(
       stringResource(R.string.ai_api_key),
       stringResource(R.string.ai_api_key_desc),
       "AI Lyrics Translation",
@@ -1445,30 +1439,6 @@ fun getAllSearchableSettings(): List<SearchableSetting> {
       "System Update",
       "settings/update",
     ),
-    SearchableSetting(
-      stringResource(R.string.discord_integration),
-      stringResource(R.string.discord_integration_desc),
-      "Account",
-      "settings/account",
-    ),
-    SearchableSetting(
-      stringResource(R.string.lastfm_integration),
-      stringResource(R.string.lastfm_integration_desc),
-      "Account",
-      "settings/account",
-    ),
-    SearchableSetting(
-      stringResource(R.string.listenbrainz_scrobbling),
-      stringResource(R.string.listenbrainz_scrobbling_desc),
-      "Account",
-      "settings/account",
-    ),
-    SearchableSetting(
-      stringResource(R.string.set_listenbrainz_token),
-      stringResource(R.string.set_listenbrainz_token_desc),
-      "Account",
-      "settings/account",
-    ),
     SearchableSetting("Preload Next Song", null, "Player and audio", "settings/player"),
     SearchableSetting("Preload Limit", null, "Player and audio", "settings/player"),
     SearchableSetting("Preload Lyrics", null, "Player and audio", "settings/player"),
@@ -2492,19 +2462,6 @@ fun getAllSearchableSettings(): List<SearchableSetting> {
           "Appearance",
           "settings/appearance/app_icon",
         ),
-        // Cloud & Self-Hosted Media Servers
-        SearchableSetting(
-          "Subsonic / Navidrome",
-          "Connect and sync your self-hosted Navidrome or Subsonic server",
-          "Account",
-          "settings/navidrome_login",
-        ),
-        SearchableSetting(
-          "Jellyfin",
-          "Connect and stream from your self-hosted Jellyfin media server",
-          "Account",
-          "settings/jellyfin_login",
-        ),
         // Extensions
         SearchableSetting(
           "Extensions",
@@ -2642,6 +2599,12 @@ fun getAllSearchableSettings(): List<SearchableSetting> {
           "settings/content",
         ),
         SearchableSetting(
+          "Check for updates",
+          "Check for new Muse Music releases",
+          "About",
+          "update",
+        ),
+        SearchableSetting(
           "Changelog",
           "View latest app updates and release notes",
           "About",
@@ -2661,5 +2624,20 @@ fun getAllSearchableSettings(): List<SearchableSetting> {
         ),
       )
       .distinctBy { it.title to it.route }
-      .filterNot { it.route.startsWith("settings/update") }
+      .filterNot { item ->
+        item.route.startsWith("settings/update") ||
+          item.route.startsWith("settings/echo_connect") ||
+          item.route.startsWith("settings/discord") ||
+          item.route.startsWith("settings/lastfm") ||
+          item.route.startsWith("settings/navidrome") ||
+          item.route.startsWith("settings/jellyfin") ||
+          item.title.equals("Echo Connect (LAN Sync)", ignoreCase = true) ||
+          item.title.equals("Echo Connect", ignoreCase = true) ||
+          item.title.equals("Login with token", ignoreCase = true) ||
+          item.title.equals("Personal Cloud", ignoreCase = true) ||
+          item.title.equals("Discord", ignoreCase = true) ||
+          item.title.equals("Last.fm", ignoreCase = true) ||
+          item.title.equals("ListenBrainz scrobbling", ignoreCase = true) ||
+          item.title.equals("Set ListenBrainz Token", ignoreCase = true)
+      }
 }

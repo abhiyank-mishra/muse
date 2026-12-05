@@ -148,21 +148,7 @@ fun SettingsScreen(
         )
       }
 
-      if (
-        "echo connect".contains(searchLower) ||
-          "sync".contains(searchLower) ||
-          "desktop".contains(searchLower)
-      ) {
-        add(
-          Material3SettingsItem(
-            isHighlighted = (highlightKey == "Echo Connect"),
-            icon = painterResource(R.drawable.ic_echo_connect),
-            title = { Text("Echo Connect") },
-            description = { Text("Pair with Desktop, sync account, playlists & playback") },
-            onClick = { navController.navigate("settings/echo_connect") },
-          ),
-        )
-      }
+      // Echo Connect intentionally omitted from Settings menu
 
       if (
         aiLyricsText.lowercase().contains(searchLower) ||
@@ -432,11 +418,11 @@ fun SettingsScreen(
       Spacer(modifier = Modifier.height(16.dp))
 
       // Let's just create groups manually using itemsList which preserves order
-      val accountGroup = itemsList.take(3) // Account, Echo Connect, AI
-      val listeningSummaryGroup = itemsList.drop(3).take(2) // Listening Summary, Echo Wrapped
-      val playerGroup = itemsList.drop(5).take(4) // Appearance, Player, Music Flow, Listen Together
-      val dataGroup = itemsList.drop(9).take(4) // Content, Privacy, Storage, Backup
-      val systemGroup = itemsList.drop(13) // Update, Links, About
+      val accountGroup = itemsList.take(2) // Account, AI
+      val listeningSummaryGroup = itemsList.drop(2).take(2) // Listening Summary, Muse Wrapped
+      val playerGroup = itemsList.drop(4).take(4) // Appearance, Player, Music Flow, Listen Together
+      val dataGroup = itemsList.drop(8).take(4) // Content, Privacy, Storage, Backup
+      val systemGroup = itemsList.drop(12) // Links, About
 
       if (accountGroup.isNotEmpty()) {
         Material3SettingsGroup(scrollState = scrollState, items = accountGroup)

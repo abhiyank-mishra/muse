@@ -1,26 +1,24 @@
 {
-  "description": "Muse Music v1.1.9 rebrands Wrapped & Desktop cards to Muse Music (with muse.abhiyank.in links) and builds on v1.1.8's Echo-Music integration, Muse Cloud Sync, 10-60s Lyrics Video Export, and muse.abhiyank.in sharing/Listen Together.",
+  "description": "Muse Music v1.1.9 refreshes the Echo-Music integration with Muse branding (Muse Wrapped, Muse Widgets, and muse.abhiyank.in links), an animated Google profile icon in the top bar, direct update checks in About, and a cleaner Settings & Account experience.",
   "changelog": [
     {
-      "title": "New Features & UI Upgrades",
+      "title": "Muse Customization & UI Polish",
       "items": [
-        "Music Flow: Full-screen vertical swipe discovery from the player with synced lyrics, quick actions, and offline fallback",
-        "Separated Library Tabs: Swipeable In App Library and live Spotify source tabs with independent sort controls and inline search",
-        "Home Layout Refresh: Filters first with Surprise me, shortcuts, top sections, and configurable carousel visibility",
-        "Personal Cloud & Integrations: Subsonic / Navidrome and Jellyfin lossless streaming sections alongside Spotify, Discord, and Last.fm",
-        "Echo Connect & Android Auto: Local network desktop sync/handoff server, Home browse nodes, and optional autoplay settings",
-        "Lyrics & Artist Visuals: 120 FPS word-by-word karaoke renderer alongside unlimited 10-60s Lyrics Video Export, plus Artist motion/video headers and new launcher icons (Neon Glass, Millie Bobby Brown)"
+        "Top Bar Google Profile Ring: Restored animated Google profile ring around your Google picture and animated Google icon fallback when no picture is set",
+        "Muse Wrapped & Desktop Card: Rebranded Wrapped and Desktop banner/cards to Muse Wrapped and Muse Music for your desktop (linking to muse.abhiyank.in)",
+        "Muse Widgets: Updated home screen music player widget names to Muse Music",
+        "Check for Updates in About: Added a direct Check for updates option inside Settings -> About",
+        "Cleaner Settings & Account: Kept only Muse Account, Notifications & Sync, and Spotify integration; removed extra accounts, token login, Personal Cloud, Discord, Last.fm, and Echo Connect"
       ]
     },
     {
-      "title": "Muse Sync, Listen Together & Fixes",
+      "title": "Core Integration & Fixes",
       "items": [
+        "Music Flow: Full-screen vertical swipe discovery from the player with synced lyrics and quick actions",
+        "Separated Library Tabs: Swipeable In App Library and live Spotify source tabs with independent sorting",
         "Preserved Muse Google login, bidirectional Firestore cloud sync, and native YouTube Music resolution",
         "Updated song, playlist, album, artist, and lyrics share links to use muse.abhiyank.in with App Link support",
-        "Rebranded Wrapped and Desktop banner/Connect strings to Muse Wrapped and Muse Music for your desktop (linking to muse.abhiyank.in)",
-        "Preserved Listen Together muse.abhiyank.in/colab deep links, host buffer deadlock fix, and queue ping-pong elimination",
-        "Fixed ListenTogetherClient cold-start initialization race for network connectivity observation",
-        "Upstream playback, queue duration accuracy, HTML entity decoding (&amp;), Spotify auth, and Android Auto artwork fixes"
+        "Unlimited 10-60s Lyrics Video Export alongside Listen Together muse.abhiyank.in/colab deep links and playback fixes"
       ]
     }
   ]

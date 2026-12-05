@@ -601,32 +601,32 @@
     <string name="widget_description">Widget de lecteur musical avec commandes de lecture</string>
     <string name="queue_widget_description">Lecteur musical avec aperçu de la file d\'attente</string>
     <string name="turntable_widget_description">Widget musical circulaire avec commandes de lecture et de j\'aime</string>
-    <string name="widget_music_player">Echo Classique (4×1)</string>
-    <string name="widget_turntable">Echo Platine Classique (2×2)</string>
-    <string name="widget_modern_name">Echo Moderne (4×2)</string>
+    <string name="widget_music_player">Muse Classique (4×1)</string>
+    <string name="widget_turntable">Muse Platine Classique (2×2)</string>
+    <string name="widget_modern_name">Muse Moderne (4×2)</string>
     <string name="widget_modern_desc">Lecteur épuré avec barre de progression, favoris et commandes de bibliothèque</string>
-    <string name="widget_device_name">Echo Flux (4×2)</string>
+    <string name="widget_device_name">Muse Flux (4×2)</string>
     <string name="widget_device_desc">Carte moderne affichant l\'appareil de lecture actif et la sortie audio</string>
-    <string name="widget_square_name">Echo Compact (2×2)</string>
+    <string name="widget_square_name">Muse Compact (2×2)</string>
     <string name="widget_square_desc">Lecteur carré minimaliste avec commandes lumineuses éclatantes</string>
-    <string name="widget_showcase_name">Echo Vitrine (4×4)</string>
+    <string name="widget_showcase_name">Muse Vitrine (4×4)</string>
     <string name="widget_showcase_desc">Carte étendue avec bannière d\'illustration complète et en-tête de marque</string>
-    <string name="widget_slim_name">Echo Pilule (4×1)</string>
+    <string name="widget_slim_name">Muse Pilule (4×1)</string>
     <string name="widget_slim_desc">Bande horizontale ultra-compacte avec progression de lecture en direct</string>
-    <string name="widget_vinyl_name">Echo Disque Vinyle (Carré)</string>
+    <string name="widget_vinyl_name">Muse Disque Vinyle (Carré)</string>
     <string name="widget_vinyl_desc">Platine vinyle réaliste en rotation avec bras de lecture et verre dépoli sombre</string>
-    <string name="widget_aurora_name">Echo Studio Aurore (4×2)</string>
+    <string name="widget_aurora_name">Muse Studio Aurore (4×2)</string>
     <string name="widget_aurora_desc">Carte à effet de verre Aurore avec paroles synchronisées, sélecteur d\'appareil et commandes lumineuses</string>
-    <string name="widget_vintage_name">Echo Platine Rétro (4×2)</string>
+    <string name="widget_vintage_name">Muse Platine Rétro (4×2)</string>
     <string name="widget_vintage_desc">Platine rétro façon parchemin chaud avec disque vinyle en rotation et touches chocolat</string>
-    <string name="widget_adaptive_name">Echo Lecteur Adaptatif</string>
+    <string name="widget_adaptive_name">Muse Lecteur Adaptatif</string>
     <string name="widget_adaptive_desc">Lecteur 2-en-1 adaptatif qui s\'étend pour afficher la file d\'attente des titres à venir</string>
     <string name="widget_queue_empty">Aucun titre à venir</string>
 
     <string name="playback_progress">Progression de la lecture</string>
     <string name="widget_playing_on">Lecture sur</string>
     <string name="widget_this_phone">Ce téléphone</string>
-    <string name="widget_echo_music">Echo Music</string>
+    <string name="widget_echo_music">Muse Music</string>
     <string name="widget_queue">File d\'attente</string>
     <string name="widget_cast">Diffuser</string>
     <string name="widget_options">Plus d\'options</string>
@@ -1060,7 +1060,7 @@
     <string name="local_songs_empty_desc">Ouvrez les paramètres depuis la barre supérieure et lancez une analyse de l\'appareil pour trouver les fichiers audio hors ligne sur cet appareil.</string>
     <string name="local_songs_no_matches_desc">Essayez un autre nom de titre, d\'artiste ou d\'album.</string>
     <!-- Music Recognizer Widget strings -->
-    <string name="widget_recognizer_name">Echo Reconnaissance (1×1)</string>
+    <string name="widget_recognizer_name">Muse Reconnaissance (1×1)</string>
     <string name="widget_recognizer_description">Identifier les morceaux diffusés autour de vous directement depuis votre écran d\'accueil</string>
     <string name="widget_recognizer_tap_to_search">Touchez pour identifier un morceau</string>
     <string name="widget_recognizer_listening">Écoute en cours…</string>
@@ -1074,7 +1074,7 @@
     <string name="widget_recognizer_channel_name">Reconnaissance musicale</string>
     <string name="widget_recognizer_channel_desc">Affiche une notification pendant l\'identification d\'un morceau depuis le widget</string>
     <string name="widget_recognizer_notification_text">Enregistrement audio pour identifier le morceau…</string>
-    <string name="widget_playlists">Echo Playlists (4×2)</string>
+    <string name="widget_playlists">Muse Playlists (4×2)</string>
     <string name="widget_playlists_description">Raccourcis de playlists avec commandes du mini-lecteur</string>
 
     <string name="choose_something_below">Choisissez une option ci-dessous</string>
