@@ -1,24 +1,20 @@
 {
-  "description": "Muse Music v1.1.9 refreshes the Echo-Music integration with Muse branding (Muse Wrapped, Muse Widgets, and muse.abhiyank.in links), an animated Google profile icon in the top bar, direct update checks in About, and a cleaner Settings & Account experience.",
+  "description": "Muse Music v1.1.9 introduces Muse Wrapped, Music Flow discovery, a new Dislike button, and redesigned Search and Playlist interfaces alongside smoother controls and muse.abhiyank.in deep-link sharing.",
   "changelog": [
     {
-      "title": "Muse Customization & UI Polish",
+      "title": "New Features",
       "items": [
-        "Top Bar Google Profile Ring: Restored animated Google profile ring around your Google picture and animated Google icon fallback when no picture is set",
-        "Muse Wrapped & Desktop Card: Rebranded Wrapped and Desktop banner/cards to Muse Wrapped and Muse Music for your desktop (linking to muse.abhiyank.in)",
-        "Muse Widgets: Updated home screen music player widget names to Muse Music",
-        "Check for Updates in About: Added a direct Check for updates option inside Settings -> About",
-        "Cleaner Settings & Account: Kept only Muse Account, Notifications & Sync, and Spotify integration; removed extra accounts, token login, Personal Cloud, Discord, Last.fm, and Echo Connect"
+        "Muse Wrapped: Personalized year-in-sound music recap with top artists, listening stats, and shareable cards",
+        "Music Flow: Full-screen vertical swipe discovery right from the player with synced lyrics and instant playback",
+        "New Dislike Button: Dislike tracks directly from the player controls to skip unwanted songs and refine recommendations"
       ]
     },
     {
-      "title": "Core Integration & Fixes",
+      "title": "Search, Playlist & UI Upgrades",
       "items": [
-        "Music Flow: Full-screen vertical swipe discovery from the player with synced lyrics and quick actions",
-        "Separated Library Tabs: Swipeable In App Library and live Spotify source tabs with independent sorting",
-        "Preserved Muse Google login, bidirectional Firestore cloud sync, and native YouTube Music resolution",
-        "Updated song, playlist, album, artist, and lyrics share links to use muse.abhiyank.in with App Link support",
-        "Unlimited 10-60s Lyrics Video Export alongside Listen Together muse.abhiyank.in/colab deep links and playback fixes"
+        "Redesigned Search UI: Updated Search layout, visual browse categories, smoother suggestions, and cleaner result cards",
+        "Redesigned Playlist & Library UI: Refreshed Playlist screens, separated In App Library and Spotify tabs, and cleaner header & action layouts",
+        "Muse Appearance & Widgets: AMOLED dark theme default, Apple Music inspired player styling with Squiggly progress slider, Muse Music home-screen widgets, direct Update checks in About, and instant muse.abhiyank.in app links"
       ]
     }
   ]
