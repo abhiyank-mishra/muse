@@ -1,0 +1,5 @@
+{
+  "name": "Muse Sync Server",
+  "region": "Global",
+  "serverUrl": "wss://devilmi-vivi-music-listen-together.hf.space/ws"
+}
