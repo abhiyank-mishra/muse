@@ -111,7 +111,7 @@ fun SettingDialoge(
           )
           DesktopReleaseBannerCard(
             onClick = {
-              uriHandler.openUri("https://desktop.echomusic.fun/")
+              uriHandler.openUri("https://muse.abhiyank.in/")
               onDismissRequest()
             },
             onDismiss = { onDismissDesktopBannerChange(true) },
@@ -216,7 +216,7 @@ fun SettingDialoge(
               Material3SettingsItem(
                 title = {
                   Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Echo Wrapped")
+                    Text("Muse Wrapped")
                     Spacer(Modifier.width(8.dp))
                     Surface(
                       color = MaterialTheme.colorScheme.primaryContainer,
@@ -491,7 +491,7 @@ private fun DesktopReleaseBannerCard(
           }
           Spacer(Modifier.height(2.dp))
           Text(
-            text = "Echo Music for your desktop",
+            text = "Muse Music for your desktop",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
           )

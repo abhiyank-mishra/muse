@@ -98,6 +98,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -105,6 +106,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.changedToDown
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
@@ -789,7 +791,7 @@ class MainActivity : ComponentActivity() {
       }
     }
 
-    val darkTheme by rememberEnumPreference(DarkModeKey, defaultValue = DarkMode.AUTO)
+    val darkTheme by rememberEnumPreference(DarkModeKey, defaultValue = DarkMode.ON)
     val isSystemInDarkTheme = isSystemInDarkTheme()
     val useDarkTheme =
       remember(darkTheme, isSystemInDarkTheme) {
@@ -798,7 +800,7 @@ class MainActivity : ComponentActivity() {
 
     LaunchedEffect(useDarkTheme) { setSystemBarAppearance(useDarkTheme) }
 
-    val pureBlackEnabled by rememberPreference(PureBlackKey, defaultValue = false)
+    val pureBlackEnabled by rememberPreference(PureBlackKey, defaultValue = true)
     val pureBlack = remember(pureBlackEnabled, useDarkTheme) { pureBlackEnabled && useDarkTheme }
     val isMonochrome by rememberPreference(IsMonochromeThemeKey, defaultValue = false)
 
@@ -1515,60 +1517,72 @@ class MainActivity : ComponentActivity() {
                             targetValue = 360f,
                             animationSpec =
                               infiniteRepeatable(
-                                animation = tween(12000, easing = LinearEasing),
+                                animation = tween(3600, easing = LinearEasing),
                                 repeatMode = RepeatMode.Restart,
                               ),
                             label = "profileRingAngle",
                           )
-                        val profileRingAlpha by
+                        val profileRingScale by
                           profileRingTransition.animateFloat(
-                            initialValue = 0.65f,
-                            targetValue = 1f,
+                            initialValue = 0.94f,
+                            targetValue = 1.05f,
                             animationSpec =
                               infiniteRepeatable(
-                                animation = tween(2400, easing = FastOutSlowInEasing),
+                                animation = tween(1600, easing = FastOutSlowInEasing),
                                 repeatMode = RepeatMode.Reverse,
                               ),
-                            label = "profileRingAlpha",
+                            label = "profileRingScale",
                           )
                         Box(
                           modifier = Modifier.size(34.dp),
                           contentAlignment = Alignment.Center,
                         ) {
-                          // Light Red Story / Wrapped Ring with slight gentle animation
                           Box(
                             modifier =
                               Modifier.fillMaxSize()
+                                .scale(profileRingScale)
                                 .rotate(profileRingAngle)
                                 .border(
                                   width = 2.dp,
                                   brush =
                                     Brush.sweepGradient(
                                       listOf(
-                                        Color(0xFFFF5252).copy(alpha = profileRingAlpha),
-                                        Color(0xFFFF7A8A).copy(alpha = profileRingAlpha * 0.85f),
-                                        Color(0xFFFF8E9E).copy(alpha = profileRingAlpha),
-                                        Color(0xFFFF6B6B).copy(alpha = profileRingAlpha * 0.9f),
-                                        Color(0xFFFF5252).copy(alpha = profileRingAlpha),
+                                        Color(0xFF4285F4),
+                                        Color(0xFFEA4335),
+                                        Color(0xFFFBBC05),
+                                        Color(0xFF34A853),
+                                        Color(0xFF4285F4),
                                       ),
                                     ),
                                   shape = CircleShape,
                                 ),
                           )
-                          val displayAvatar = accountImageUrl ?: museUser?.photoUrl?.toString()
-                          if (displayAvatar != null) {
+                          val displayAvatar =
+                            accountImageUrl?.takeIf { it.isNotBlank() }
+                              ?: museUser?.photoUrl?.toString()?.takeIf { it.isNotBlank() }
+                          var avatarLoadFailed by remember(displayAvatar) { mutableStateOf(false) }
+                          if (displayAvatar != null && !avatarLoadFailed) {
                             AsyncImage(
                               model = displayAvatar,
                               contentDescription = stringResource(R.string.account),
+                              contentScale = ContentScale.Crop,
+                              onError = { avatarLoadFailed = true },
                               modifier = Modifier.size(24.dp).clip(CircleShape),
                             )
                           } else {
-                            Icon(
-                              painter = painterResource(R.drawable.settings),
-                              contentDescription = stringResource(R.string.account),
-                              modifier = Modifier.size(18.dp),
-                              tint = MaterialTheme.colorScheme.onSurface,
-                            )
+                            Surface(
+                              modifier = Modifier.size(24.dp).scale(profileRingScale),
+                              shape = CircleShape,
+                              color = Color.White,
+                            ) {
+                              Box(contentAlignment = Alignment.Center) {
+                                Image(
+                                  painter = painterResource(R.drawable.ic_google),
+                                  contentDescription = stringResource(R.string.account),
+                                  modifier = Modifier.size(16.dp),
+                                )
+                              }
+                            }
                           }
                         }
                       }

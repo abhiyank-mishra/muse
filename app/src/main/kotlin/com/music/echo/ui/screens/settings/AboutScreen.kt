@@ -100,6 +100,23 @@ fun AboutScreen(
 
       item {
         Material3SettingsGroup(
+          title = "Updates",
+          items =
+            listOf(
+              Material3SettingsItem(
+                icon = painterResource(R.drawable.update),
+                title = { Text("Check for updates") },
+                description = {
+                  Text("Version ${BuildConfig.VERSION_NAME} • Tap to check for updates")
+                },
+                onClick = { navController.navigate("update") },
+              ),
+            ),
+        )
+      }
+
+      item {
+        Material3SettingsGroup(
           title = "Developer",
           items =
             listOf(

@@ -6,8 +6,8 @@
 
   **Unlimited, High-Quality, Ad-Free Music Streaming for Android**
 
-  [![Download APK](https://img.shields.io/badge/Download-Muse.Music.apk_(v1.1.8)-7C3AED?style=for-the-badge&logo=android&logoColor=white)](https://github.com/abhiyank-mishra/muse/releases/latest/download/Muse.Music.apk)
-  [![Releases](https://img.shields.io/badge/Releases-v1.1.8-6D28D9?style=for-the-badge&logo=github&logoColor=white)](https://github.com/abhiyank-mishra/muse/releases/latest)
+  [![Download APK](https://img.shields.io/badge/Download-Muse.Music.apk_(v1.1.9)-7C3AED?style=for-the-badge&logo=android&logoColor=white)](https://github.com/abhiyank-mishra/muse/releases/latest/download/Muse.Music.apk)
+  [![Releases](https://img.shields.io/badge/Releases-v1.1.9-6D28D9?style=for-the-badge&logo=github&logoColor=white)](https://github.com/abhiyank-mishra/muse/releases/latest)
   [![Platform](https://img.shields.io/badge/Platform-Android_8.0+-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/abhiyank-mishra/muse)
   [![Developer](https://img.shields.io/badge/Powered_by-Abhiyank.in-blue?style=for-the-badge&logo=googlechrome&logoColor=white)](https://abhiyank.in)
 
@@ -17,17 +17,17 @@
 
 ## 🌟 Overview
 
-**Muse Music** is an Android streaming music player built with Kotlin & Jetpack Compose — featuring ad-free playback, synchronized word-by-word lyrics, 10–60s Lyrics Video Export, Muse Google Cloud Sync, Listen Together (`muse.abhiyank.in`) sessions, Music Flow discovery, Podcast tabs, Personal Cloud (Subsonic/Navidrome & Jellyfin), and Echo Connect.
+**Muse Music** is an Android streaming music player built with Kotlin & Jetpack Compose — featuring ad-free playback, synchronized word-by-word lyrics, 10–60s Lyrics Video Export, Muse Google Cloud Sync, Listen Together (`muse.abhiyank.in`) sessions, Music Flow discovery, Muse Wrapped, Muse home-screen widgets, and Spotify integration.
 
 ---
 
-## ✨ What's New in v1.1.8
+## ✨ What's New in v1.1.9
 
-- 🎧 **Music Flow & Refresh**: Full-screen vertical discovery from the player, separated **In App Library** and **Spotify** library tabs, refreshed Home filters, and new launcher icons.
-- 🎬 **Lyrics & Video Export**: 120 FPS word-by-word karaoke renderer alongside 10–60s animated Lyrics Video Export with instant preview & share.
-- 🔗 **Muse Branding & Share Links**: Outgoing song, album, playlist, artist, and lyrics text share links now use `https://muse.abhiyank.in/...` with verified Android App Links.
-- 👥 **Listen Together**: Synchronized group rooms with `muse.abhiyank.in/colab?room=...` deep links, host buffer deadlock fix, and cold-start initialization fix.
-- ☁️ **Muse Cloud Sync & Personal Cloud**: Preserved Google login + bidirectional Firestore library/favorites sync alongside Subsonic/Navidrome, Jellyfin, and Echo Connect desktop sync.
+- 🎉 **Muse Wrapped**: Personalized year-in-sound music recap with top stats and shareable summary cards.
+- 🎧 **Music Flow**: Full-screen vertical swipe discovery right from the player with synced lyrics and quick actions.
+- 👎 **New Dislike Button**: Dislike tracks directly from player controls to skip unwanted songs and tune your recommendations.
+- 🔍 **Redesigned Search & Playlist UI**: Updated Search screen and visual browse layout alongside refreshed Playlist screens, separated **In App Library** and **Spotify** tabs, AMOLED dark theme default, Apple Music inspired player styling, and Muse Music widgets.
+- 🔗 **Share Links & Cloud Sync**: Instant `https://muse.abhiyank.in/...` app-link sharing, Listen Together (`muse.abhiyank.in/colab`), 10–60s Lyrics Video Export, direct **Check for updates** in **About**, and Muse Google Cloud Sync.
 
 ---
 
