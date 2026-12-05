@@ -17,7 +17,13 @@ plugins {
   alias(libs.plugins.protobufPlugin)
 }
 
-val hasGoogleServicesConfig = file("google-services.json").exists()
+// vivo OriginOS Atomic Island only shows apps whose package name is on a list hardcoded in
+// com.vivo.musicwidgetmix. Build with -PvivoIslandPackage=<listed package> (for example
+// com.spotify.music, tested on OriginOS 7 / India) to install Echo under that package.
+val vivoIslandPackage = project.findProperty("vivoIslandPackage")?.toString()?.takeIf { it.isNotBlank() }
+
+// google-services.json only matches the default package, so skip Firebase for vivo builds.
+val hasGoogleServicesConfig = file("google-services.json").exists() && vivoIslandPackage == null
 
 if (hasGoogleServicesConfig) {
   apply(plugin = "com.google.gms.google-services")
@@ -30,11 +36,11 @@ android {
   ndkVersion = "28.2.13676358"
 
   defaultConfig {
-    applicationId = "echo.music.abhiyank.debug"
+    applicationId = vivoIslandPackage ?: "echo.music.abhiyank.debug"
     minSdk = 26
     targetSdk = 36
-    versionCode = 108
-    versionName = "1.0.8"
+    versionCode = 118
+    versionName = "1.1.8"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     vectorDrawables.useSupportLibrary = true
@@ -63,12 +69,12 @@ android {
       "String",
       "FLOW_NEURO_BASE_URL",
       project.findProperty("FLOW_NEURO_BASE_URL")?.toString()?.let { "\"$it\"" }
-        ?: "\"https://api.flowneuroengine.com\""
+        ?: "\"https://api.flowneuroengine.com\"",
     )
     buildConfigField(
       "String",
       "FLOW_NEURO_API_KEY",
-      project.findProperty("FLOW_NEURO_API_KEY")?.toString()?.let { "\"$it\"" } ?: "\"\""
+      project.findProperty("FLOW_NEURO_API_KEY")?.toString()?.let { "\"$it\"" } ?: "\"\"",
     )
 
     // add nightly build label support
@@ -160,7 +166,9 @@ android {
       isCrunchPngs = false
       isDebuggable = false
       signingConfig =
-        if (rootProject.file("keystore.jks").exists() || file("keystore/release.keystore").exists()) {
+        if (
+          rootProject.file("keystore.jks").exists() || file("keystore/release.keystore").exists()
+        ) {
           signingConfigs.getByName("release")
         } else {
           signingConfigs.getByName("debug")
@@ -169,6 +177,7 @@ android {
       buildConfigField("String", "ARCHITECTURE", "\"release\"")
     }
     debug {
+      // Preserve Muse's unified applicationId (echo.music.abhiyank.debug) without .debug suffix
       isDebuggable = true
       signingConfig = signingConfigs.getByName("debug")
       buildConfigField("String", "ARCHITECTURE", "\"debug\"")
@@ -248,7 +257,7 @@ tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach 
 }
 
 dependencies {
-  implementation("nl.dionsegijn:konfetti-compose:2.0.4")
+  implementation("nl.dionsegijn:konfetti-compose:2.2.0")
 
   implementation(project(":core"))
   implementation(project(":playback"))
@@ -327,8 +336,8 @@ dependencies {
 
   implementation(libs.hilt)
   ksp(libs.hilt.compiler)
-  ksp("org.jetbrains.kotlin:kotlin-metadata-jvm:2.4.20")
-  annotationProcessor("org.jetbrains.kotlin:kotlin-metadata-jvm:2.4.20")
+  ksp("org.jetbrains.kotlin:kotlin-metadata-jvm:2.4.21")
+  annotationProcessor("org.jetbrains.kotlin:kotlin-metadata-jvm:2.4.21")
 
   implementation(project(":innertube"))
   implementation("com.github.MetrolistGroup.innertubex:innertubex-android:v0.7.0")
@@ -366,6 +375,8 @@ dependencies {
   implementation(libs.work.runtime.ktx)
   implementation(libs.androidx.core.splashscreen)
   implementation(libs.ffmpeg.kit.audio)
+  implementation("io.github.dokar3:quickjs-kt-android:1.0.14")
+  implementation("com.microsoft.onnxruntime:onnxruntime-android:1.28.0")
 
   testImplementation(libs.junit)
   testImplementation(libs.kotlinx.coroutines.test)

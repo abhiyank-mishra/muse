@@ -41,10 +41,9 @@ fun AboutScreen(
   navController: NavController,
   scrollBehavior: TopAppBarScrollBehavior,
   onBack: (() -> Unit)? = null,
-  highlightKey: String? = null
+  highlightKey: String? = null,
 ) {
   val uriHandler = LocalUriHandler.current
-
   Scaffold(
     modifier = Modifier.fillMaxSize(),
     containerColor = MaterialTheme.colorScheme.surface,
@@ -108,21 +107,21 @@ fun AboutScreen(
                 icon = painterResource(R.drawable.website),
                 title = { Text("Website") },
                 description = { Text("https://abhiyank.in") },
-                onClick = { uriHandler.openUri("https://abhiyank.in") }
+                onClick = { uriHandler.openUri("https://abhiyank.in") },
               ),
               Material3SettingsItem(
                 icon = painterResource(R.drawable.ic_instagram_new),
                 title = { Text("Instagram") },
                 description = { Text("instagram.com/abhiyank_mishra") },
-                onClick = { uriHandler.openUri("https://instagram.com/abhiyank_mishra") }
+                onClick = { uriHandler.openUri("https://instagram.com/abhiyank_mishra") },
               ),
               Material3SettingsItem(
                 icon = painterResource(R.drawable.ic_x_new),
                 title = { Text("X (Twitter)") },
                 description = { Text("https://x.com/Abhiyank_") },
-                onClick = { uriHandler.openUri("https://x.com/Abhiyank_") }
-              )
-            )
+                onClick = { uriHandler.openUri("https://x.com/Abhiyank_") },
+              ),
+            ),
         )
       }
 
@@ -137,11 +136,11 @@ fun AboutScreen(
                 description = { Text("abhiyank@fam") },
                 onClick = {
                   uriHandler.openUri(
-                    "upi://pay?pa=abhiyank@fam&pn=Abhiyank%20Mishra&tn=Support%20Muse%20Music"
+                    "upi://pay?pa=abhiyank@fam&pn=Abhiyank%20Mishra&tn=Support%20Muse%20Music",
                   )
-                }
-              )
-            )
+                },
+              ),
+            ),
         )
       }
     }
@@ -161,7 +160,7 @@ private fun AboutAppCard() {
         targetValue = if (isEasterEggActive) 180f else 0f,
         animationSpec =
           spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessLow),
-        label = "flip"
+        label = "flip",
       )
 
     val interactionSource = remember { MutableInteractionSource() }
@@ -172,9 +171,9 @@ private fun AboutAppCard() {
         animationSpec =
           spring(
             dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessMedium
+            stiffness = Spring.StiffnessMedium,
           ),
-        label = "scale"
+        label = "scale",
       )
 
     Box(
@@ -190,14 +189,14 @@ private fun AboutAppCard() {
           .clickable(
             interactionSource = interactionSource,
             indication = null,
-            onClick = { isEasterEggActive = !isEasterEggActive }
+            onClick = { isEasterEggActive = !isEasterEggActive },
           ),
-      contentAlignment = Alignment.Center
+      contentAlignment = Alignment.Center,
     ) {
       Image(
         painter = painterResource(R.drawable.ic_launcher_nobg),
         contentDescription = null,
-        modifier = Modifier.fillMaxSize().padding(8.dp)
+        modifier = Modifier.fillMaxSize().padding(8.dp),
       )
     }
 

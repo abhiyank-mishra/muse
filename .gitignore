@@ -40,3 +40,8 @@ lastfm-empty/build/
 /ui.xml
 /launch_emulator.bat
 /google-services.json
+
+# Reference source repositories (never commit)
+BitChord-main/
+ArchiveTune-main/
+PixelMusic-main/
