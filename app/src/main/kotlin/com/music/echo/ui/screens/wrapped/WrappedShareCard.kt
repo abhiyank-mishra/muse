@@ -159,7 +159,7 @@ internal fun WrappedShareCard(
       }
       Spacer(Modifier.height(dims.d(14)))
       Text(
-        "ECHO MUSIC  ·  ${data.yearLabel.uppercase()} WRAPPED",
+        "MUSE MUSIC  ·  ${data.yearLabel.uppercase()} WRAPPED",
         style = labelStyle(dims.s(7f), 700),
         color = theme.composeSecondary.copy(alpha = 0.8f),
         modifier = Modifier.fillMaxWidth(),
@@ -226,7 +226,7 @@ private fun CardHeader(data: WrappedData, theme: WrappedPosterTheme, dims: CardD
     )
     Spacer(Modifier.width(dims.d(6)))
     Text(
-      "Echo Music",
+      "Muse Music",
       style = displayStyle(dims.s(15f), 700, -0.02f),
       color = theme.composeHeadline,
     )

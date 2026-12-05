@@ -1,5 +1,5 @@
 {
-  "description": "Muse Music v1.1.8 integrates the latest upstream Echo-Music features and fixes while preserving Muse Cloud Sync, 10-60s Lyrics Video Export, verified muse.abhiyank.in Listen Together deep links, and group playback sync fixes.",
+  "description": "Muse Music v1.1.9 rebrands Wrapped & Desktop cards to Muse Music (with muse.abhiyank.in links) and builds on v1.1.8's Echo-Music integration, Muse Cloud Sync, 10-60s Lyrics Video Export, and muse.abhiyank.in sharing/Listen Together.",
   "changelog": [
     {
       "title": "New Features & UI Upgrades",
@@ -17,6 +17,7 @@
       "items": [
         "Preserved Muse Google login, bidirectional Firestore cloud sync, and native YouTube Music resolution",
         "Updated song, playlist, album, artist, and lyrics share links to use muse.abhiyank.in with App Link support",
+        "Rebranded Wrapped and Desktop banner/Connect strings to Muse Wrapped and Muse Music for your desktop (linking to muse.abhiyank.in)",
         "Preserved Listen Together muse.abhiyank.in/colab deep links, host buffer deadlock fix, and queue ping-pong elimination",
         "Fixed ListenTogetherClient cold-start initialization race for network connectivity observation",
         "Upstream playback, queue duration accuracy, HTML entity decoding (&amp;), Spotify auth, and Android Auto artwork fixes"

@@ -177,7 +177,7 @@ internal fun IntroSlide(data: WrappedData, palette: WrappedPalette, onStart: () 
     )
     SlideColumn {
       Column {
-        Kicker("ECHO WRAPPED  ·  ${data.yearLabel.uppercase()}", palette, clock)
+        Kicker("MUSE WRAPPED  ·  ${data.yearLabel.uppercase()}", palette, clock)
         Spacer(Modifier.height(14.dp))
         Headline(
           listOf("The music that" to false, "defined" to true, "your year." to false),

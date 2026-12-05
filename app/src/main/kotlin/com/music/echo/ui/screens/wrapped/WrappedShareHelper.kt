@@ -125,7 +125,7 @@ object WrappedShareHelper {
               put(MediaStore.MediaColumns.MIME_TYPE, "image/png")
               put(
                 MediaStore.MediaColumns.RELATIVE_PATH,
-                Environment.DIRECTORY_PICTURES + "/Echo Music",
+                Environment.DIRECTORY_PICTURES + "/Muse Music",
               )
               put(MediaStore.MediaColumns.IS_PENDING, 1)
             }
@@ -151,7 +151,7 @@ object WrappedShareHelper {
   ): Boolean {
     val uri =
       withContext(Dispatchers.IO) {
-        cacheUri(context, roundCorners(card, card.width * 0.045f), "echo_wrapped_sticker")
+        cacheUri(context, roundCorners(card, card.width * 0.045f), "muse_wrapped_sticker")
       }
     val intent =
       Intent("com.instagram.share.ADD_TO_STORY").apply {
@@ -176,21 +176,21 @@ object WrappedShareHelper {
 
   suspend fun shareImage(context: Context, bitmap: Bitmap, data: WrappedData) {
     val uri =
-      withContext(Dispatchers.IO) { cacheUri(context, bitmap, "echo_wrapped_${data.yearLabel}") }
+      withContext(Dispatchers.IO) { cacheUri(context, bitmap, "muse_wrapped_${data.yearLabel}") }
     val intent =
       Intent(Intent.ACTION_SEND).apply {
         type = "image/png"
         putExtra(Intent.EXTRA_STREAM, uri)
         putExtra(
           Intent.EXTRA_TEXT,
-          "My ${data.yearLabel} Wrapped on Echo Music\n" +
+          "My ${data.yearLabel} Wrapped on Muse Music\n" +
             "Top song: ${data.topSong?.title ?: "-"}\n" +
             "Top artist: ${data.topArtist?.title ?: "-"}",
         )
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
       }
     context.startActivity(
-      Intent.createChooser(intent, "Share Echo Wrapped").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+      Intent.createChooser(intent, "Share Muse Wrapped").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
     )
   }
 
